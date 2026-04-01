@@ -1,0 +1,15 @@
+[submodule "anosh"]
+	path = anosh
+	url = https://github.com/anonoei/anosh
+[submodule "ash-cli"]
+	path = ash-cli
+	url = https://github.com/anonoei/ash-cli
+[submodule "anosway"]
+	path = anosway
+	url = https://github.com/anonoei/anosway
+[submodule "anomux"]
+	path = anomux
+	url = https://github.com/anonoei/anomux
+[submodule "anonv"]
+	path = anonv
+	url = https://github.com/anonoei/anonv
