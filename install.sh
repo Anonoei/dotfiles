@@ -1,0 +1,102 @@
+#!/bin/bash
+# Anonoei dotfiles installer
+# (C) Anonoei, Licenced under the MIT license
+set -e
+
+INSTALL_ANOSH=1
+INSTALL_ANONV=1
+INSTALL_ANOMUX=1
+INSTALL_ANOSWAY=1
+
+function show_help {
+    echo "dotfiles installer"
+    echo ""
+    echo "Arguments:"
+    echo "  -h|--help..................show this message"
+    echo "  -sh|--anosh....................skip anosh install"
+    echo "  -nv|--anonv....................skip anosh install"
+    echo "  -mux|--anomux....................skip anosh install"
+    echo "  -sway|--anosway....................skip anosh install"
+}
+
+function parse_args {
+    if [[ $# -eq 0 ]]; then
+        return
+    fi
+    AINST_ARG=$1
+    shift
+    case $AINST_ARG in
+        -h|--help)
+            show_help
+            exit 0
+            ;;
+        -sh|--anosh)
+            INSTALL_ANOSH=0
+            ;;
+        -nv|--anonv)
+            INSTALL_ANONV=0
+            ;;
+        -mux|--anomux)
+            INSTALL_ANOMUX=0
+            ;;
+        -sway|--anosway)
+            INSTALL_ANOSWAY=0
+            ;;
+        *)
+            echo "Unknown argument! $AINST_ARG"
+            exit 1
+            ;;
+    esac
+    parse_args $*
+}
+
+parse_args $*
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# ash-cli
+## ............|
+echo "ash-cli  | Installing..."
+source ash-cli/install
+ash_pre
+ln -s "${SCRIPT_DIR}/ash-cli" "${AINST_ROOT}"
+ash_post
+echo "ash-cli  | Done! (Installed to ${AINST_ROOT})"
+source "${AINST_ROOT}/a.sh"
+
+if [[ $INSTALL_ANOSH ]]; then
+    echo "anosh    | Installing..."
+    source anosh/nix/install
+    anosh_pre
+    ln -s "${SCRIPT_DIR}/anosh" "${AINST_ROOT}/src"
+    anosh_post bash
+    echo "anosh    | Done! (Installed to ${AINST_ROOT}/src)"
+fi
+
+if [[ $INSTALL_ANONV ]]; then
+    echo "anonv    | Installing..."
+    source anonv/ash/main deps
+    source anonv/install.sh
+    anonv_pre
+    ln -s "${SCRIPT_DIR}/anonv" "${AINST_ROOT}"
+    anonv_post
+    echo "anonv    | Done! (Installed to ${AINST_ROOT})"
+fi
+
+if [[ $INSTALL_ANOMUX ]]; then
+    echo "anomux   | Installing..."
+    source anonv/ash/main deps
+    source anomux/install.sh
+    anomux_pre
+    ln -s "${SCRIPT_DIR}/anomux" "${AINST_ROOT}"
+    anomux_post
+    echo "anomux   | Done! (Installed to ${AINST_ROOT})"
+fi
+
+if [[ $INSTALL_ANOSWAY ]]; then
+    echo "anosway  | Installing..."
+    source anosway/ash/main deps
+    source anosway/install.sh
+    anosway_pre
+    ln -s "${SCRIPT_DIR}/anosway" "${AINST_ROOT}"
+    echo "anosway  | Done! (Installed to ${AINST_ROOT})"
+fi
