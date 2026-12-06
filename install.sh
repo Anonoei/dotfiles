@@ -58,9 +58,10 @@ git submodule update --init
 # ash-cli
 ## ............|
 echo "ash-cli  | Installing..."
+source ash-cli/lib/common.sh
 source ash-cli/install
 ash_pre
-ln -s "${SCRIPT_DIR}/ash-cli" "${AINST_ROOT}"
+ash_backup_and_link "${SCRIPT_DIR}/ash-cli" "${AINST_ROOT}"
 ash_post
 echo "ash-cli  | Done! (Installed to ${AINST_ROOT})"
 source "${AINST_ROOT}/a.sh"
@@ -69,7 +70,7 @@ if [[ $INSTALL_ANOSH -eq 1 ]]; then
     echo "anosh    | Installing..."
     source anosh/nix/install
     anosh_pre
-    ln -s "${SCRIPT_DIR}/anosh" "${AINST_ROOT}/src"
+    ash_backup_and_link "${SCRIPT_DIR}/anosh" "${AINST_ROOT}/src"
     anosh_post bash
     echo "anosh    | Done! (Installed to ${AINST_ROOT}/src)"
 fi
@@ -79,7 +80,7 @@ if [[ $INSTALL_ANONV -eq 1 ]]; then
     source anonv/ash/main deps
     source anonv/install.sh
     anonv_pre
-    ln -s "${SCRIPT_DIR}/anonv" "${AINST_ROOT}"
+    ash_backup_and_link "${SCRIPT_DIR}/anonv" "${AINST_ROOT}"
     anonv_post
     echo "anonv    | Done! (Installed to ${AINST_ROOT})"
 fi
@@ -89,7 +90,7 @@ if [[ $INSTALL_ANOMUX -eq 1 ]]; then
     source anomux/ash/main deps
     source anomux/install.sh
     anomux_pre
-    ln -s "${SCRIPT_DIR}/anomux" "${AINST_ROOT}"
+    ash_backup_and_link "${SCRIPT_DIR}/anomux" "${AINST_ROOT}"
     anomux_post
     echo "anomux   | Done! (Installed to ${AINST_ROOT})"
 fi
@@ -99,7 +100,7 @@ if [[ $INSTALL_ANOSWAY -eq 1 ]]; then
     source anosway/ash/main deps
     source anosway/install.sh
     anosway_pre
-    ln -s "${SCRIPT_DIR}/anosway" "${AINST_ROOT}"
+    ash_backup_and_link "${SCRIPT_DIR}/anosway" "${AINST_ROOT}"
     anosway_post
     echo "anosway  | Done! (Installed to ${AINST_ROOT})"
 fi
