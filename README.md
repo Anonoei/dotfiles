@@ -16,3 +16,10 @@ Put per-machine tweaks in untracked `*.local` / `*.local.*` files (gitignored), 
 - [anonv](https://github.com/anonoei/anonv): NeoVIM configuration
 - [anomux](https://github.com/anonoei/anomux): tmux configuration
 - [anosway](https://github.com/anonoei/anosway): sway configuration
+
+## Install modes
+- **Dotfiles checkout** (`./install.sh`): symlinks each submodule into place (`~/.local/ash`, `~/.local/anosh/src`, `~/.config/sway`, ...). `ash update` skips these and tells you to run `./update.sh`.
+- **Standalone**: each repo has its own installer (`curl -sS <raw install> | bash`) that clones it. The installers share helpers from `ash-cli/lib/common.sh`, using the installed copy or fetching it.
+
+## anosh dependencies
+Shell startup no longer installs anything. Run `ash x anonoei/anosh deps` (the installer does this) to fetch starship, zoxide, atuin, navi and base packages. Set `ANOSH_NAVI_VERSION` to pick a navi release.
