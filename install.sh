@@ -14,9 +14,9 @@ function show_help {
     echo "Arguments:"
     echo "  -h|--help..................show this message"
     echo "  -sh|--anosh....................skip anosh install"
-    echo "  -nv|--anonv....................skip anosh install"
-    echo "  -mux|--anomux....................skip anosh install"
-    echo "  -sway|--anosway....................skip anosh install"
+    echo "  -nv|--anonv....................skip anonv install"
+    echo "  -mux|--anomux....................skip anomux install"
+    echo "  -sway|--anosway....................skip anosway install"
 }
 
 function parse_args {
@@ -47,11 +47,13 @@ function parse_args {
             exit 1
             ;;
     esac
-    parse_args $*
+    parse_args "$@"
 }
 
-parse_args $*
+parse_args "$@"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "${SCRIPT_DIR}"
+git submodule update --init
 
 # ash-cli
 ## ............|
@@ -63,7 +65,7 @@ ash_post
 echo "ash-cli  | Done! (Installed to ${AINST_ROOT})"
 source "${AINST_ROOT}/a.sh"
 
-if [[ $INSTALL_ANOSH ]]; then
+if [[ $INSTALL_ANOSH -eq 1 ]]; then
     echo "anosh    | Installing..."
     source anosh/nix/install
     anosh_pre
@@ -72,7 +74,7 @@ if [[ $INSTALL_ANOSH ]]; then
     echo "anosh    | Done! (Installed to ${AINST_ROOT}/src)"
 fi
 
-if [[ $INSTALL_ANONV ]]; then
+if [[ $INSTALL_ANONV -eq 1 ]]; then
     echo "anonv    | Installing..."
     source anonv/ash/main deps
     source anonv/install.sh
@@ -82,9 +84,9 @@ if [[ $INSTALL_ANONV ]]; then
     echo "anonv    | Done! (Installed to ${AINST_ROOT})"
 fi
 
-if [[ $INSTALL_ANOMUX ]]; then
+if [[ $INSTALL_ANOMUX -eq 1 ]]; then
     echo "anomux   | Installing..."
-    source anonv/ash/main deps
+    source anomux/ash/main deps
     source anomux/install.sh
     anomux_pre
     ln -s "${SCRIPT_DIR}/anomux" "${AINST_ROOT}"
@@ -92,11 +94,12 @@ if [[ $INSTALL_ANOMUX ]]; then
     echo "anomux   | Done! (Installed to ${AINST_ROOT})"
 fi
 
-if [[ $INSTALL_ANOSWAY ]]; then
+if [[ $INSTALL_ANOSWAY -eq 1 ]]; then
     echo "anosway  | Installing..."
     source anosway/ash/main deps
     source anosway/install.sh
     anosway_pre
     ln -s "${SCRIPT_DIR}/anosway" "${AINST_ROOT}"
+    anosway_post
     echo "anosway  | Done! (Installed to ${AINST_ROOT})"
 fi
