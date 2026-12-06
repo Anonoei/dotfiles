@@ -1,8 +1,14 @@
 # dotfiles
 
 ## Install
-- `git clone https://github.com/anonoei/dotfiles`
-- `cd dotfiles && install.sh`
+- `git clone --recurse-submodules https://github.com/anonoei/dotfiles`
+- `cd dotfiles && ./install.sh`
+
+## Update
+- `./update.sh` pulls every submodule's `main` and commits the new pins.
+
+## Local overrides
+Put per-machine tweaks in untracked `*.local` / `*.local.*` files (gitignored), not in tracked submodule files.
 
 ## Packages
 - [ash-cli](https://github.com/anonoei/ash-cli): cli wrapper/helper
