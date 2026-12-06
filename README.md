@@ -23,3 +23,7 @@ Put per-machine tweaks in untracked `*.local` / `*.local.*` files (gitignored), 
 
 ## anosh dependencies
 Shell startup no longer installs anything. Run `ash x anonoei/anosh deps` (the installer does this) to fetch starship, zoxide, atuin, navi and base packages. Set `ANOSH_NAVI_VERSION` to pick a navi release.
+
+## Checks
+- `./lint.sh`: shellcheck over every submodule's bash scripts.
+- `ash-cli/tests/run.sh`: ash-cli tests.
