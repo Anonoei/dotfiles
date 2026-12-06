@@ -77,7 +77,7 @@ fi
 
 if [[ $INSTALL_ANONV -eq 1 ]]; then
     echo "anonv    | Installing..."
-    source anonv/ash/main deps
+    source anonv/ash/main deps || echo "anonv    | dependency install failed, continuing"
     source anonv/install.sh
     anonv_pre
     ash_backup_and_link "${SCRIPT_DIR}/anonv" "${AINST_ROOT}"
@@ -87,7 +87,7 @@ fi
 
 if [[ $INSTALL_ANOMUX -eq 1 ]]; then
     echo "anomux   | Installing..."
-    source anomux/ash/main deps
+    source anomux/ash/main deps || echo "anomux   | dependency install failed, continuing"
     source anomux/install.sh
     anomux_pre
     ash_backup_and_link "${SCRIPT_DIR}/anomux" "${AINST_ROOT}"
@@ -97,7 +97,7 @@ fi
 
 if [[ $INSTALL_ANOSWAY -eq 1 ]]; then
     echo "anosway  | Installing..."
-    source anosway/ash/main deps
+    source anosway/ash/main deps || echo "anosway  | dependency install failed, continuing"
     source anosway/install.sh
     anosway_pre
     ash_backup_and_link "${SCRIPT_DIR}/anosway" "${AINST_ROOT}"
